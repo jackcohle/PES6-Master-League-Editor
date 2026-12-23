@@ -4,7 +4,7 @@
 
 ### Pro Evolution Soccer 6 Master League için kapsamlı Cheat Engine editörü
 
-**Sürüm:** 1.0.2  
+**Sürüm:** 1.0.3  
 **Yazar:** jackcohle  
 **Platform:** PC  
 **Gereksinim:** Cheat Engine + Pro Evolution Soccer 6  
@@ -23,12 +23,12 @@
 
 **Video / Tanıtım:** **[youtube](https://www.youtube.com/watch?v=as4FTyxqqKM)**
 
-**SHA-256 — v1.0.2 kararlı CT**  
-`ef91203b064d19b7dbbd0ead2d45d0551a9e1b2c67d836ec536804ddd60092ee`
+**SHA-256 — v1.0.3 kararlı CT**  
+`a01ffbe18393b99e020d30878284e2adb8e04aff6ded4b423b85fe7e89f08333`
 
 > Ayrıntılı açıklamalar aşağıdadır. Kalıcı değişiklikler yapmadan önce Master League kayıt dosyanızın yedeğini alın.
 
-> **v1.0.2:** Oyuncu seçimi, Restore ve Development düzeltmeleri için [sürüm notlarına](#v102-release) bakın.
+> **v1.0.3:** Devre arası, Custom Match Time, uyarı penceresi donmaları, maç sonrası yakalama, Restore ve Development düzeltmeleri için [sürüm notlarına](#v103-release) bakın.
 
 ![PES6 Master League Editor](assets/main.png)
 
@@ -67,6 +67,7 @@
   - [22. Diagnostics — Read Only](#22-diagnostics)
 - [Kalıcı ve Geçici Değişiklikler](#kalici-gecici)
 - [Güvenlik](#guvenlik)
+- [v1.0.3 — Kararlılık, Maç Saati ve Restore Düzeltmeleri](#v103-release)
 - [v1.0.2 — Düzeltmeler ve İyileştirmeler](#v102-release)
 - [v1.0.1 — Player Development](#v101-release)
 - [v1.0 — İlk Kararlı Sürüm](#v10-release)
@@ -107,7 +108,7 @@ Bazı Master League oyuncularının yetenek verileri standart oyuncu kaydından 
 <a id="uyumluluk"></a>
 ## Uyumluluk ve Test Edilen Sürümler
 
-v1.0.2, aşağıdaki iki PES6 kurulumunu hedefler. Önceki sürümlerde test edilen oyun dosyaları referans olarak listelenmiştir:
+v1.0.3, aşağıdaki iki PES6 kurulumunu hedefler. Önceki sürümlerde test edilen oyun dosyaları referans olarak listelenmiştir:
 
 | Ortam | Test edilen oyun dosyası | Durum |
 |---|---|---|
@@ -143,8 +144,8 @@ Ana oyuncu ve kadro sistemleri gerektiğinde çalışma sırasında adresleri do
 1. PES6'yı çalıştırın.
 2. Cheat Engine'i **Yönetici Olarak Çalıştırın**.
 3. Cheat Engine'i `pes6.exe` işlemine bağlayın.
-4. `PES6-Master-League-Editor-v1.0.2-by-jackcohle.CT` dosyasını açın.
-5. `[ACTIVATE] PES6 Master League Editor v1.0.2` seçeneğini etkinleştirin.
+4. `PES6-Master-League-Editor-v1.0.3-by-jackcohle.CT` dosyasını açın.
+5. `[ACTIVATE] PES6 Master League Editor v1.0.3` seçeneğini etkinleştirin.
 6. Master League kayıt dosyanızı yükleyin.
 7. Takımın otomatik olarak algılanmasını bekleyin.
 8. Tek oyuncu düzenlemek için `Player Selector` bölümünden oyuncuyu seçin.
@@ -165,7 +166,7 @@ Ana oyuncu ve kadro sistemleri gerektiğinde çalışma sırasında adresleri do
 - Master League'den tamamen çıkınca yeniden girmeden önce **[ACTIVATE]** seçeneğini kapatıp açın. Transfer sonrası eski kadro görünüyorsa Master League ekranına yeniden girin.
 - Skor/süre işlemlerinden önce oyunu duraklatın. **Remaining Match Time (Raw) = 0** iken skor **Add / Remove / Reset** işlemleri engellenir. Eklenen golleri normal maç skorlarıyla sınırlı tutun.
 
-> **Restore:** Restore, yetenekleri bu oturumda ilk yedeklenen değerlere döndürür. Sonradan kazanılan gelişimler görünmez. Kazanılmış gelişimler, oyun yeniden açılıp yüklendiğinde görünecektir. Yeniden başlatmadan önce tamamlanan gelişimi oyun içinden kaydedin.
+> **Restore:** Restore, yetenekleri bu oturumda ilk yedeklenen değerlere döndürür. Restore işleminden **önce** kazanılan gelişimler, oyun yeniden açılıp kayıtlı save yüklenene kadar görünmez. Restore sonrasında ilgili oyuncuların native stage kilidi kaldırıldığı için Restore'dan **sonraki** maçlarda kazanılan yeni gelişimler aynı oturumda normal şekilde görünmeye devam eder. Yeniden başlatmadan önce tamamlanan gelişimi oyun içinden kaydedin.
 
 [↑ Başa dön](#top)
 
@@ -967,7 +968,7 @@ Her oyuncunun mevcut 26 yetenek değerine seçilen miktarı ekler ve sonuçları
 
 #### Restore Original Squad Ability Values
 
-İlk Squad presetinden önce yedeklenen değerleri **Next** gerektirmeden geri yükler. Etkin bireysel Player Editor değişikliklerini korur; bunları da kaldırmak için **Restore Selected Player Ability Defaults** kullanın. Restore yedeği sonradan kazanılan gelişimle güncellenmez; [Restore uyarısını](#kullanim-notlari) okuyun.
+İlk Squad presetinden önce yedeklenen değerleri **Next** gerektirmeden geri yükler ve geri yüklenen oyuncuların native stage kilidini kaldırarak Restore sonrası maç gelişimlerinin ezilmesini önler. Etkin bireysel Player Editor değişikliklerini korur; bunları da kaldırmak için **Restore Selected Player Ability Defaults** kullanın. Restore yedeği Restore öncesinde kazanılan gelişimle güncellenmez; [Restore uyarısını](#kullanim-notlari) okuyun.
 
 #### Oturum boyunca koruma ve kutlama güvenliği
 
@@ -1190,7 +1191,7 @@ Maç başladıktan sonra kullanılabilen canlı saat kontrolüdür. Kalan ham s�
 
 Onay alındıktan sonra kalan ham süreyi 0 yapar ve mevcut devreyi/maç bölümünü hemen bitirebilir.
 
-Editör oturumu sıfırlandığında Remaining Match Time (Raw) üzerindeki dondurma durumu kaldırılır. Master League'den tamamen çıktıktan sonra yeniden girmeden önce `[ACTIVATE]` işaretini kaldırıp tekrar etkinleştirin.
+Editör oturumu sıfırlandığında Remaining Match Time (Raw) üzerindeki dondurma durumu kaldırılır; devam eden bir maçın kalan süresi sıfırlanmaz. Master League'den tamamen çıktıktan sonra yeniden girmeden önce `[ACTIVATE]` işaretini kaldırıp tekrar etkinleştirin.
 
 [↑ Başa dön](#top)
 
@@ -1387,6 +1388,26 @@ PES6 tarafından daha önce işlenmiş gerçek oyuncu gelişimleri geri alınmaz
 
 **Kararlı CT SHA-256** 
 `ef91203b064d19b7dbbd0ead2d45d0551a9e1b2c67d836ec536804ddd60092ee`
+
+[↑ Başa dön](#top)
+
+---
+
+<a id="v103-release"></a>
+## v1.0.3 — Kararlılık, Maç Saati ve Restore Düzeltmeleri
+
+- **Devre arası 2. yarı toparlanması** düzeltildi: 2. yarı başladığında `PostMatchSuspend` artık düzgün biçimde serbest kalır ve **Custom Match Time (3 / 7 / 12 Dakika)** her iki yarıda da kesintisiz çalışır.
+- Manual ve Automatic Development motorlarına **devre arası koruması** eklendi (maç sonu geri sayımı başlamadan önce PES6'nın oynayan oyuncular haritası kontrol edilir); devre arası taktik ekranında ~9 saniyeden uzun beklendiğinde erken sonlanma sorunu giderildi.
+- Manual ve Automatic Development içindeki **26-byte / 28-byte yetenek bloğu kesilmesi** düzeltildi; **Mentality** ve **Goal Keeping** değerleri artık tam olarak yedeklenir, korunur ve oynamayan oyuncularda geri yüklenir.
+- **Cheat Engine uyarı penceresi donmaları** (`End Current Period`, `Complete Squad Boost` ve diğer tüm `showMessage` / `messageDialog` pencereleri) düzeltildi; tüm onay ve bilgi pencereleri arka plan zamanlayıcılarını geçici olarak durduran güvenli ana-thread kuyruğu üzerinden açılır.
+- **Maç sonrası oyuncu yakalama** iyileştirildi: maç sonu sıkı yakalama modu artık hem normal ismi (`+0x00`) hem forma ismini (`+0x20`) eşleştirir, yeni yakalanan My Team işaretçilerinin geç silinmesini önler ve kilit açılırken kontrollü kurtarma uygular.
+- **Restore stage temizliği** eklendi: hem **Restore Original Squad Ability Values** hem **Restore Selected Player Ability Defaults**, geri yüklenen oyuncuların native `Ability Sync` stage kilidini kaldırır (aktif bireysel düzenlemeleri koruyarak); böylece Restore *sonrasında* oynanan maçlardaki yeni gelişimler eski yedek tarafından ezilmez.
+- **8 adet Lua `local function` ileri referans (forward-reference) hatası** giderildi (live-echo önbellek doğrulama, ertelenmiş kurtarma, veritabanı isim yedeği ve `+5/+10/+15/+20` presetlerde çift artış riskini önleme dahil).
+- `[ACTIVATE]` açma/kapama işlemlerinin devam eden maç saatini sıfırlaması engellendi ve `[DISABLE]` yedek temizliği `PES6MLAutoPeakFilter` zamanlayıcısını güvenli biçimde durduracak şekilde düzeltildi.
+- ~1.200 satır ölü assembly, kullanılmayan Lua fonksiyonu ve tekrarlı Score Controls kodu temizlendi; farklı yamalı exe'lerle uyumluluk için `PES6_MYTEAM_NAME_BUILD` AOB deseni esnetildi.
+
+**Kararlı CT SHA-256**  
+`a01ffbe18393b99e020d30878284e2adb8e04aff6ded4b423b85fe7e89f08333`
 
 [↑ Başa dön](#top)
 
