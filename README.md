@@ -4,7 +4,7 @@
 
 ### A comprehensive Cheat Engine editor for Pro Evolution Soccer 6 Master League
 
-**Version:** 1.0.2  
+**Version:** 1.0.3  
 **Author:** jackcohle  
 **Platform:** PC  
 **Requirements:** Cheat Engine + Pro Evolution Soccer 6  
@@ -23,12 +23,12 @@
 
 **Video / Demo:** **[youtube](https://www.youtube.com/watch?v=as4FTyxqqKM)**
 
-**SHA-256 — v1.0.2 stable CT**  
-`ef91203b064d19b7dbbd0ead2d45d0551a9e1b2c67d836ec536804ddd60092ee`
+**SHA-256 — v1.0.3 stable CT**  
+`a01ffbe18393b99e020d30878284e2adb8e04aff6ded4b423b85fe7e89f08333`
 
 > Full documentation is provided below. Back up your Master League save before making permanent edits.
 
-> **v1.0.2:** See the [release notes](#v102-release) for Player Selector, Restore and Development improvements.
+> **v1.0.3:** See the [release notes](#v103-release) for half-time, Custom Match Time, dialog-freeze, post-match capture, Restore and Development fixes.
 
 ![PES6 Master League Editor](assets/main.png)
 
@@ -67,6 +67,7 @@
   - [22. Diagnostics — Read Only](#22-diagnostics)
 - [Permanent and Temporary Changes](#permanent-temporary)
 - [Safety](#safety)
+- [v1.0.3 — Stability, Match-Clock & Restore Fixes](#v103-release)
 - [v1.0.2 — Fixes and Improvements](#v102-release)
 - [v1.0.1 — Player Development](#v101-release)
 - [v1.0 — First Public Release](#v10-release)
@@ -107,7 +108,7 @@ The table also handles Master League players whose live ability data does not fo
 <a id="compatibility"></a>
 ## Compatibility & Tested Builds
 
-v1.0.2 targets the same two PES6 setups. The executables tested with earlier releases are listed below for reference:
+v1.0.3 targets the same two PES6 setups. The executables tested with earlier releases are listed below for reference:
 
 | Environment | Tested executable | Status |
 |---|---|---|
@@ -143,8 +144,8 @@ The core Player/Squad systems use runtime validation and recovery mechanisms whe
 1. Start PES6.
 2. Run Cheat Engine **as Administrator**.
 3. Attach Cheat Engine to `pes6.exe`.
-4. Open `PES6-Master-League-Editor-v1.0.2-by-jackcohle.CT`.
-5. Enable `[ACTIVATE] PES6 Master League Editor v1.0.2`.
+4. Open `PES6-Master-League-Editor-v1.0.3-by-jackcohle.CT`.
+5. Enable `[ACTIVATE] PES6 Master League Editor v1.0.3`.
 6. Load your Master League save.
 7. Wait for the squad to be detected automatically.
 8. Use `Player Selector` before editing a single player.
@@ -165,7 +166,7 @@ The core Player/Squad systems use runtime validation and recovery mechanisms whe
 - After leaving Master League completely, untick and re-enable **[ACTIVATE]** before entering again. If a transfer leaves the displayed squad outdated, re-enter the Master League screen.
 - Pause before using score/time controls. **Add / Remove / Reset** score actions are blocked while **Remaining Match Time (Raw) = 0**. Keep synthetic goal totals within normal match ranges.
 
-> **Restore:** Restore returns abilities to the values first backed up in this session. Subsequent development will not be visible after restoring. Earned development will become visible after restarting and reloading the game. Save completed development in-game before restarting.
+> **Restore:** Restore returns abilities to the values first backed up in this session. Development earned **before** restoring will not be visible until you restart and reload the saved game. After restoring, the native stage lock is released for restored players so **future** post-Restore match development continues normally in the same session. Save completed development in-game before restarting.
 
 [↑ Back to top](#top)
 
@@ -969,7 +970,7 @@ Adds the selected amount to each player's current 26 ability values, capped at 9
 
 #### Restore Original Squad Ability Values
 
-Restores the values backed up before the first Squad preset without requiring **Next**. Active individual Player Editor changes are preserved; use **Restore Selected Player Ability Defaults** to clear those too. The backup is not updated with later development; see the [Restore warning](#usage-notes).
+Restores the values backed up before the first Squad preset without requiring **Next**, and releases the native stage lock for restored players so future post-Restore match development is not overwritten. Active individual Player Editor changes are preserved; use **Restore Selected Player Ability Defaults** to clear those too. The backup is not updated with development earned before restoring; see the [Restore warning](#usage-notes).
 
 #### Session persistence and celebration safety
 
@@ -1192,7 +1193,7 @@ When a 3 / 7 / 12 minute custom duration is active, Raw edits outside the allowe
 
 Sets the remaining raw time to 0 after confirmation and may immediately end the current half/period.
 
-Leaving/resetting the editor session releases Raw freeze state. After leaving Master League completely, manually untick and re-tick `[ACTIVATE]` before entering Master League again.
+Leaving/resetting the editor session releases Raw freeze state without zeroing an already running match clock. After leaving Master League completely, manually untick and re-tick `[ACTIVATE]` before entering Master League again.
 
 [↑ Back to top](#top)
 
@@ -1390,6 +1391,26 @@ Player development already processed by PES6 is not reverted.
 
 **Stable CT SHA-256**  
 `ef91203b064d19b7dbbd0ead2d45d0551a9e1b2c67d836ec536804ddd60092ee`
+
+[↑ Back to top](#top)
+
+---
+
+<a id="v103-release"></a>
+## v1.0.3 — Stability, Match-Clock & Restore Fixes
+
+- Fixed **half-time 2nd-half recovery**: `PostMatchSuspend` now resumes properly when the 2nd half kicks off, keeping **Custom Match Time (3 / 7 / 12 Minutes)** active across both halves.
+- Added **half-time protection** to Manual and Automatic Development engines (checking PES6's played-player map before starting the post-match countdown), preventing premature completion when spending more than ~9 seconds in half-time tactics.
+- Fixed a **26-byte vs 28-byte ability-block truncation** in Manual and Automatic Development so **Mentality** and **Goal Keeping** are fully snapshotted, protected and restored for unplayed players.
+- Fixed **Cheat Engine popup freezes** (`showMessage` / `messageDialog`, including `End Current Period` and `Complete Squad Boost`) by running all confirmation and status dialogs through a safe main-thread queue that pauses background timers while a popup is open.
+- Improved **post-match player capture**: strict post-match ability sync now matches both Display Name (`+0x00`) and Shirt Name (`+0x20`), avoids wiping freshly rebuilt My Team pointers, and runs controlled recovery when releasing post-match suspension.
+- Fixed **Restore stage cleanup**: both **Restore Original Squad Ability Values** and **Restore Selected Player Ability Defaults** now release the native `Ability Sync` stage lock for restored players (preserving active individual overrides), so development earned in matches *after* restoring is no longer overwritten.
+- Fixed **8 Lua local-function forward-reference bugs** (including live-echo cache validation, deferred recovery, database name fallback, and `+5/+10/+15/+20` off-season staging double-boost prevention).
+- Fixed `[ACTIVATE]` enable/disable so it no longer writes `0` to an active match clock, and fixed `[DISABLE]` fallback cleanup to stop `PES6MLAutoPeakFilter` timers cleanly.
+- Removed ~1,200 lines of unreachable assembly, dead Lua helpers and duplicated Score Controls parser code, and relaxed the `PES6_MYTEAM_NAME_BUILD` AOB pattern for better executable portability.
+
+**Stable CT SHA-256**  
+`a01ffbe18393b99e020d30878284e2adb8e04aff6ded4b423b85fe7e89f08333`
 
 [↑ Back to top](#top)
 
