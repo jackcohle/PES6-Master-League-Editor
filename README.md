@@ -1151,6 +1151,7 @@ Organized into three clean sub-groups plus a collapsible **Notes & Save Info** f
   - Releases 20 random players from PES6's hidden 177-player Master League youth pool (`Player IDs 0x11F5–0x12A5`) into the active **Newcomers** search list immediately — no need to wait for the end of the season. Unticking reverts unsigned players back to hidden; re-ticking rolls a fresh 20.
 - **`[TOGGLE] Unlock All 177 Hidden Newcomers`**
   - Unlocks the entire hidden Master League youth pool at once. Mutually exclusive with the 20-player toggle. Unticking (or disabling `[ACTIVATE]`) cleanly reverts all still-unsigned players back to hidden; players you already signed always stay in your squad.
+  - **Note:** If you save while Newcomers are unlocked and advance past a season rollover, PES6 natively moves unsigned debut players from **Newcomers** into **Others** (and once all 177 are already unlocked in a save, the toggle will report that no hidden Newcomers remain).
 
 #### Scouting & Growth Graph
 
@@ -1485,7 +1486,7 @@ Player development already processed by PES6 is not reverted.
 - **New — `Transfers, Youth & Scouting` (cleanly organized into 3 categories + collapsible `Notes & Save Info`):**
   - **`[TOGGLE] Unlock Transfer Negotiations Anytime`:** Unlocks transfer negotiations outside Mid-Season/Off-Season windows for your club with native weekly offer evaluation, offer completion, 5-slot auto-seed, rollover-week protection and clean restore on disable.
   - **`[TOGGLE] Also Allow AI/CPU Club Transfers Anytime (Optional)`:** Optional secondary toggle allowing AI/CPU clubs to negotiate and complete transfers anytime as well (auto-disables cleanly when the main toggle is unticked).
-  - **`[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** Mutually exclusive, reversible toggles unlocking PES6's hidden 177-player youth pool (`0x11F5–0x12A5`) into **Newcomers** anytime without waiting for off-season; unticking (or disabling `[ACTIVATE]`) reverts unsigned players cleanly while keeping signed players intact.
+  - **`[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** Mutually exclusive, reversible toggles unlocking PES6's hidden 177-player youth pool (`0x11F5–0x12A5`) into **Newcomers** anytime without waiting for off-season; unticking (or disabling `[ACTIVATE]`) reverts unsigned players cleanly while keeping signed players intact. *(If saved while unlocked and a season passes, PES6 naturally moves unsigned players from **Newcomers** into **Others**.)*
   - **`[TOGGLE] Show Full Growth Graph for All Players`:** Unlocks Growth Graph for Newcomers, Others, Rival Clubs and Compare mode, removes the *"The growth graph of other teams cannot be seen."* overlay, and renders the full future projection curve even when disabled in the ML save.
 - **New — Selected Player Growth Curve & Potential (`Player Editor → Performance & Player Settings`):**
   - **`Growth Curve Shape / Peak Age (1–255)`:** Live editor for PES6's native Growth Curve ID with 13 curated presets (*Explosive Wonderkid*, *Fast & Lasting Superstar*, *Anti-Decline Legend*, *Late Bloomer*, *Veteran / Eternal Grower*, *Double Peak*, etc.) plus raw `1–255` support.
