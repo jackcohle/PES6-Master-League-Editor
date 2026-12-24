@@ -24,11 +24,11 @@
 **Video / Tanıtım:** **[youtube](https://www.youtube.com/watch?v=as4FTyxqqKM)**
 
 **SHA-256 — v1.1.0 kararlı CT**  
-`aed9e6cf3fe3318205440bf21f93487a8b7fa3818f919d99d00a28340cf90caa`
+`456f8bffdc52b9a3a2b2967ff065d6599ba8906c7f20818b9ce62ad2fc87e9e1`
 
 > Ayrıntılı açıklamalar aşağıdadır. Kalıcı değişiklikler yapmadan önce Master League kayıt dosyanızın yedeğini alın.
 
-> **v1.1.0:** Yeni **Transfers, Youth & Scouting** bölümü (her zaman transfer görüşmesi açma, isteğe bağlı AI/CPU kulüp transferleri, geri alınabilir gizli Newcomers genç havuzu — 20 rastgele veya 177'sinin tamamı ve rakipler/Newcomers dahil tüm oyuncular için tam gelişim grafiği), Player Editor içine **Growth Curve Shape (1–255)** ve oyuncu bazlı **Growth Potential Boost (1.0x–4.0x)** eklendi; ayrıca canlı düzenleme doğrudan PES6'nın ana Master League yetenek tablosuna bağlanarak yeni transfer edilen ve çoklu kopyası olan oyunculardaki sorun giderildi. Ayrıntılar için [sürüm notlarına](#v110-release) bakın.
+> **v1.1.0:** Yeni **Transfers, Youth & Scouting** bölümü (her zaman transfer görüşmesi açma, isteğe bağlı AI/CPU kulüp transferleri, geri alınabilir gizli Newcomers genç havuzu — En İyi 20 Wonderkid, 20 rastgele, 177'sinin tamamı + kulüpsüz gençleri 17 yaş gizli havuza sıfırlama aracı ve rakipler/Newcomers dahil tüm oyuncular için tam gelişim grafiği), Player Editor içine **Growth Curve Shape (1–255)** ve oyuncu bazlı **Growth Potential Boost (1.0x–4.0x)** eklendi; ayrıca canlı düzenleme doğrudan PES6'nın ana Master League yetenek tablosuna bağlanarak yeni transfer edilen ve çoklu kopyası olan oyunculardaki sorun giderildi. Ayrıntılar için [sürüm notlarına](#v110-release) bakın.
 
 ![PES6 Master League Editor](assets/main.png)
 
@@ -1145,11 +1145,15 @@ Funds değişikliğinin kalıcı olması için Master League'i oyun içinden kay
 
 #### Hidden Youth Pool (Newcomers)
 
+- **`[TOGGLE] Release Top 20 Wonderkids (Highest Potential)`**
+  - PES6'nın 177 oyunculuk gizli genç havuzunu (`Player ID 0x11F5–0x12A5`) canlı bellekten oyunun kendi Growth Graph formülüyle (kalecilerde en iyi 5, saha oyuncularında en iyi 10 yetenek + gelişim eğrisi ömrü) dinamik olarak sıralar ve hiçbir oyuncu adı/ID'si sabit kodlamadan **en yüksek potansiyelli 20 Wonderkid'i** doğrudan **Newcomers** listesine açar. Tiki kaldırınca geri alınır; diğer iki Newcomers seçeneğiyle karşılıklı dışlayıcıdır.
 - **`[TOGGLE] Release 20 Random Newcomers`**
-  - PES6'nın 177 oyunculuk gizli Master League genç havuzundan (`Player ID 0x11F5–0x12A5`) sezon sonunu beklemeden rastgele 20 oyuncuyu anında **Newcomers** listesine açar. Tiki kaldırmak transfer edilmemiş oyuncuları tekrar gizler; yeniden açmak yeni 20 oyuncu çeker.
+  - PES6'nın 177 oyunculuk gizli Master League genç havuzundan sezon sonunu beklemeden rastgele 20 oyuncuyu anında **Newcomers** listesine açar. Tiki kaldırmak transfer edilmemiş oyuncuları tekrar gizler; yeniden açmak yeni 20 oyuncu çeker.
 - **`[TOGGLE] Unlock All 177 Hidden Newcomers`**
-  - Tüm gizli Master League genç havuzunu tek seferde açar. 20 oyunculuk seçenekle karşılıklı dışlayıcıdır. Tiki (veya `[ACTIVATE]`'i) kapattığınızda henüz transfer edilmemiş gençler temiz şekilde tekrar gizlenir; kadronuza kattığınız oyuncular her zaman kalıcıdır.
+  - Tüm gizli Master League genç havuzunu tek seferde açar. Top 20 ve 20 Random seçenekleriyle karşılıklı dışlayıcıdır. Tiki (veya `[ACTIVATE]`'i) kapattığınızda henüz transfer edilmemiş gençler temiz şekilde tekrar gizlenir; kadronuza kattığınız oyuncular her zaman kalıcıdır.
   - **Not:** Newcomers açıkken kaydedip sezon geçişi yaparsanız PES6 transfer edilmemiş gençleri doğal olarak **Newcomers** sekmesinden **Others** sekmesine taşır (ve bir save'de 177 gencin tamamı zaten açılmışsa tik, gizli oyuncu kalmadığını bildirir).
+- **`[ACTION] Re-Hide Unsigned Youth Pool (Reset to Age 17)`**
+  - Tüm **80 Master League kulübünün kadrolarını** tarayarak sizin veya herhangi bir AI kulübünün transfer ettiği gençleri korur; geri kalan kulüpsüz gençleri (`0x11F5–0x12A5`, ister **Newcomers** ister **Others** içinde olsun) tekrar gizli havuza (`state = 0`, 17 yaş) döndürür. Böylece yaşlanmaları durur ve sonraki sezonlarda doğal olarak yeniden çıkabilirler. Kalıcı olması için oyun içinden kaydedin.
 
 #### Scouting & Growth Graph
 
@@ -1483,7 +1487,8 @@ PES6 tarafından daha önce işlenmiş gerçek oyuncu gelişimleri geri alınmaz
 - **Yeni — `Transfers, Youth & Scouting` (3 alt kategori + kapalı `Notes & Save Info` klasörü):**
   - **`[TOGGLE] Unlock Transfer Negotiations Anytime`:** Kendi kulübünüz için resmi transfer dönemleri dışında da transfer görüşmelerini açar; native haftalık teklif değerlendirme/sonuçlandırma, 5 görüşme hakkı tamamlama, sezon devri koruması ve temiz kapatma içerir.
   - **`[TOGGLE] Also Allow AI/CPU Club Transfers Anytime (Optional)`:** İsteğe bağlı ikincil seçenekle yapay zekâ kulüplerinin de her zaman transfer yapabilmesini sağlar (ana tik kapatıldığında otomatik kapanır).
-  - **`[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** PES6'nın 177 oyunculuk gizli Master League genç havuzunu (`0x11F5–0x12A5`) sezon sonunu beklemeden **Newcomers** listesine açan geri alınabilir ve karşılıklı dışlayıcı seçenekler; tiki veya `[ACTIVATE]`'i kapatınca transfer edilmemiş gençler temiz şekilde geri gizlenir, kadronuza kattıklarınız korunur. *(Açıkken kaydedilip sezon geçilirse PES6 transfer edilmemiş gençleri doğal olarak **Newcomers**'tan **Others** sekmesine taşır.)*
+  - **`[TOGGLE] Release Top 20 Wonderkids (Highest Potential)`, `[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** PES6'nın 177 oyunculuk gizli Master League genç havuzunu (`0x11F5–0x12A5`) sezon sonunu beklemeden **Newcomers** listesine açan geri alınabilir ve karşılıklı dışlayıcı seçenekler (Top 20, canlı bellekten PES6'nın GK en iyi 5 / saha en iyi 10 formülüyle en yüksek potansiyellileri seçer); tiki veya `[ACTIVATE]`'i kapatınca transfer edilmemiş gençler temiz şekilde geri gizlenir, kadronuza kattıklarınız korunur. *(Açıkken kaydedilip sezon geçilirse PES6 transfer edilmemiş gençleri doğal olarak **Newcomers**'tan **Others** sekmesine taşır.)*
+  - **`[ACTION] Re-Hide Unsigned Youth Pool (Reset to Age 17)`:** Tüm 80 Master League kulübünün kadrolarını tarayarak transfer olmuş gençleri korur; kulüpsüz (`Newcomers` / `Others`) kalmış gençleri tekrar 17 yaş gizli havuza döndürerek yaşlanmalarını durdurur.
   - **`[TOGGLE] Show Full Growth Graph for All Players`:** Newcomers, Others, rakip kulüpler ve Compare ekranında gelişim grafiğini açar, *"The growth graph of other teams cannot be seen."* uyarısını kaldırır ve ML kaydında kapalı olsa bile gelecek gelişim eğrisini tam çizer.
 - **Yeni — Seçili Oyuncu Gelişim Eğrisi & Potansiyel (`Player Editor → Performance & Player Settings`):**
   - **`Growth Curve Shape / Peak Age (1–255)`:** PES6'nın native gelişim eğrisi ID'sini düzenler; 13 seçilmiş hazır eğri (*Explosive Wonderkid*, *Fast & Lasting Superstar*, *Anti-Decline Legend*, *Late Bloomer*, *Veteran / Eternal Grower*, *Double Peak* vb.) ve `1–255` ham ID girişi destekler.
@@ -1494,7 +1499,7 @@ PES6 tarafından daha önce işlenmiş gerçek oyuncu gelişimleri geri alınmaz
   - Yeni transfer edilen (`C. Ronaldo` gibi) veya veritabanında/milli takımda birden fazla kopyası bulunan ya da forma ismi/tam ismi farklı olan oyuncuların seçilebilmesine rağmen `My Team` ekranında düzenlemelerin etki etmemesi sorunu tamamen giderildi.
 
 **Kararlı CT SHA-256**  
-`aed9e6cf3fe3318205440bf21f93487a8b7fa3818f919d99d00a28340cf90caa`
+`456f8bffdc52b9a3a2b2967ff065d6599ba8906c7f20818b9ce62ad2fc87e9e1`
 
 [↑ Başa dön](#top)
 
@@ -1524,7 +1529,7 @@ PES6 tarafından daha önce işlenmiş gerçek oyuncu gelişimleri geri alınmaz
 | Score Controls | Asistsiz native Home/Away Add Goal, salt görüntülenen skor durumu ve native gol geçmişi/gol-asist istatistikleriyle senkron crash-safe Remove/Reset |
 | Match Clock | Birbirine bağlı Native/Custom süre ayarları, canlı Raw düzenleme/dondurma ve End Current Period |
 | Club Finances | Kulüp bütçesi düzenleme |
-| Transfers, Youth & Scouting | Her zaman transfer görüşmesi (kendi kulübünüz + isteğe bağlı AI/CPU), geri alınabilir gizli Newcomers havuzu (20 rastgele veya 177'si), tüm oyuncular için tam gelişim grafiği |
+| Transfers, Youth & Scouting | Her zaman transfer görüşmesi (kendi kulübünüz + isteğe bağlı AI/CPU), geri alınabilir gizli Newcomers havuzu (En İyi 20 Wonderkid, 20 rastgele, 177'si + 17 yaş sıfırlama), tüm oyuncular için tam gelişim grafiği |
 | Advanced Settings | Gelişmiş çalışma ve oyuncu çözümleme seçenekleri |
 | Diagnostics | Yalnızca okunabilen teknik bilgiler |
 
