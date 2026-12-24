@@ -4,7 +4,7 @@
 
 ### A comprehensive Cheat Engine editor for Pro Evolution Soccer 6 Master League
 
-**Version:** 1.0.3  
+**Version:** 1.1.0  
 **Author:** jackcohle  
 **Platform:** PC  
 **Requirements:** Cheat Engine + Pro Evolution Soccer 6  
@@ -23,12 +23,12 @@
 
 **Video / Demo:** **[youtube](https://www.youtube.com/watch?v=as4FTyxqqKM)**
 
-**SHA-256 — v1.0.3 stable CT**  
-`a01ffbe18393b99e020d30878284e2adb8e04aff6ded4b423b85fe7e89f08333`
+**SHA-256 — v1.1.0 stable CT**  
+`aed9e6cf3fe3318205440bf21f93487a8b7fa3818f919d99d00a28340cf90caa`
 
 > Full documentation is provided below. Back up your Master League save before making permanent edits.
 
-> **v1.0.3:** See the [release notes](#v103-release) for half-time, Custom Match Time, dialog-freeze, post-match capture, Restore and Development fixes.
+> **v1.1.0:** Adds the new **Transfers, Youth & Scouting** section (Unlock Transfer Negotiations Anytime, optional AI/CPU Club Transfers Anytime, reversible Hidden Newcomers Youth Pool — 20 Random or All 177, and Full Growth Graph for All Players including Future Curve / Newcomers / Rivals), adds **Growth Curve Shape (1–255)** and **Per-Player Growth Potential Boost (1.0x–4.0x)** in Player Editor, and upgrades live editing to sync directly with PES6's authoritative Master League ability table — fixing newly transferred and multi-copy players. See the [release notes](#v110-release).
 
 ![PES6 Master League Editor](assets/main.png)
 
@@ -60,13 +60,15 @@
   - [15. Squad Fitness Overview](#15-fitness-overview)
   - [16. Master League Settings](#16-ml-settings)
   - [17. Club Finances](#17-finances)
-  - [18. Match Controls](#18-match-controls)
-  - [19. Score Controls](#19-score-controls)
-  - [20. Match Clock Controls](#20-match-clock)
-  - [21. Advanced Settings](#21-advanced)
-  - [22. Diagnostics — Read Only](#22-diagnostics)
+  - [18. Transfers, Youth & Scouting](#18-transfers)
+  - [19. Match Controls](#19-match-controls)
+  - [20. Score Controls](#20-score-controls)
+  - [21. Match Clock Controls](#21-match-clock)
+  - [22. Advanced Settings](#22-advanced)
+  - [23. Diagnostics — Read Only](#23-diagnostics)
 - [Permanent and Temporary Changes](#permanent-temporary)
 - [Safety](#safety)
+- [v1.1.0 — Transfers, Youth Pool, Scouting, Growth Curve / Potential & Live ML Sync](#v110-release)
 - [v1.0.3 — Stability, Match-Clock & Restore Fixes](#v103-release)
 - [v1.0.2 — Fixes and Improvements](#v102-release)
 - [v1.0.1 — Player Development](#v101-release)
@@ -108,7 +110,7 @@ The table also handles Master League players whose live ability data does not fo
 <a id="compatibility"></a>
 ## Compatibility & Tested Builds
 
-v1.0.3 targets the same two PES6 setups. The executables tested with earlier releases are listed below for reference:
+v1.1.0 targets the same two PES6 setups. The executables tested with earlier releases are listed below for reference:
 
 | Environment | Tested executable | Status |
 |---|---|---|
@@ -144,8 +146,8 @@ The core Player/Squad systems use runtime validation and recovery mechanisms whe
 1. Start PES6.
 2. Run Cheat Engine **as Administrator**.
 3. Attach Cheat Engine to `pes6.exe`.
-4. Open `PES6-Master-League-Editor-v1.0.3-by-jackcohle.CT`.
-5. Enable `[ACTIVATE] PES6 Master League Editor v1.0.3`.
+4. Open `PES6-Master-League-Editor-v1.1.0-by-jackcohle.CT`.
+5. Enable `[ACTIVATE] PES6 Master League Editor v1.1.0`.
 6. Load your Master League save.
 7. Wait for the squad to be detected automatically.
 8. Use `Player Selector` before editing a single player.
@@ -688,6 +690,25 @@ Controls the player's resistance to injuries using PES6's injury-tolerance grade
 
 Edits PES6's raw preferred-side value used internally for side preference.
 
+#### Growth Curve Shape / Peak Age (1–255)
+
+Edits the selected player's native PES6 Growth Curve ID (`1–255`, indexing PES6's 30-year curve table). Controls **when** the player develops, **when** they reach peak ability, and **how long** they stay at peak before declining.
+
+Includes **13 curated dropdown presets** (such as *Explosive Wonderkid*, *Fast & Lasting Superstar*, *Anti-Decline Legend — No Decline until 44*, *Late Bloomer*, *Veteran / Eternal Grower*, and *Double Peak*) while also accepting any raw ID from `1` to `255`.
+
+#### Growth Potential Boost (Per-Player, 1.0x–4.0x)
+
+All 255 built-in PES6 growth curves share the same ~`+15` career growth cap. This per-player multiplier scales positive yearly growth deltas **only for the players you configure** (up to 32 players simultaneously in one session) for both the live **Growth Graph** and PES6's real **Master League Development engine**:
+
+- `1.0x Normal (+15 Max — Game Default)`
+- `1.5x High (+22 Max)`
+- `2.0x Superstar (+30 Max — 75+ -> 95+)`
+- `2.5x Wonderkid (+37 Max)`
+- `3.0x Legendary (+45 Max — 65+ -> 95+)`
+- `4.0x Max Potential (+60 Max — Any -> 99)`
+
+Both Growth Curve Shape and Growth Potential Boost are restored to defaults by **Restore Selected Player Ability Defaults**. The settings themselves are session-only, while EXP/stat gains processed by PES6 after matches persist when saved in-game.
+
 [↑ Back to top](#top)
 
 ---
@@ -1110,8 +1131,44 @@ To keep the funds change, save Master League normally in-game. If you exit witho
 [↑ Back to top](#top)
 
 ---
-<a id="18-match-controls"></a>
-### 18. Match Controls
+<a id="18-transfers"></a>
+### 18. Transfers, Youth & Scouting
+
+Organized into three clean sub-groups plus a collapsible **Notes & Save Info** folder:
+
+#### Transfer Negotiations
+
+- **`[TOGGLE] Unlock Transfer Negotiations Anytime`**
+  - Removes the *"We are currently outside of the negotiation period."* lock so you can submit offers, adjust terms, renew contracts and manage negotiations during normal league/cup weeks.
+  - Runs PES6's native weekly negotiation turn (5-slot refresh, pending offer evaluation, offer resolution and squad/UI synchronization) at the end of normal match-week advances so offers progress cleanly through the normal **Negotiation results** screen.
+  - Automatically seeds your club's 5 weekly slots if currently `0` (for example on Week 0). The final off-season deadline and season-rollover weeks remain natively protected.
+- **`[TOGGLE] Also Allow AI/CPU Club Transfers Anytime (Optional)`**
+  - Requires the main Transfer toggle above. Lets AI/CPU clubs initiate and complete transfers during normal weeks too (unticking the main toggle automatically disables this option).
+
+#### Hidden Youth Pool (Newcomers)
+
+- **`[TOGGLE] Release 20 Random Newcomers`**
+  - Releases 20 random players from PES6's hidden 177-player Master League youth pool (`Player IDs 0x11F5–0x12A5`) into the active **Newcomers** search list immediately — no need to wait for the end of the season. Unticking reverts unsigned players back to hidden; re-ticking rolls a fresh 20.
+- **`[TOGGLE] Unlock All 177 Hidden Newcomers`**
+  - Unlocks the entire hidden Master League youth pool at once. Mutually exclusive with the 20-player toggle. Unticking (or disabling `[ACTIVATE]`) cleanly reverts all still-unsigned players back to hidden; players you already signed always stay in your squad.
+
+#### Scouting & Growth Graph
+
+- **`[TOGGLE] Show Full Growth Graph for All Players`**
+  - Removes the *"The growth graph of other teams cannot be seen."* restriction in both single-player and Compare views (Newcomers, Others, Rival Clubs and My Team).
+  - Always displays the full future projection curve even if your Master League save was created with **"Display Future Growth Curve"** turned OFF.
+
+#### Save Behavior & Refresh Note
+
+- **Permanent after save:** Completed transfers (yours and AI's), squad changes, spent transfer funds, and any Newcomers left active when you save Master League in-game.
+- **Session-only:** The toggle states themselves and **Show Full Growth Graph for All Players**.
+- If a newly signed player joins your squad during the same session and Player Selector has not listed them yet, untick and re-tick `[ACTIVATE]` to refresh the editor for the updated squad.
+
+[↑ Back to top](#top)
+
+---
+<a id="19-match-controls"></a>
+### 19. Match Controls
 
 A separate section provides controls that can be used during a running match.
 
@@ -1127,8 +1184,8 @@ The table detects whether the Master League team is currently Home or Away at ru
 
 ---
 
-<a id="19-score-controls"></a>
-### 19. Score Controls
+<a id="20-score-controls"></a>
+### 20. Score Controls
 
 Score Controls keep the scoreboard, native goal history and player match statistics synchronized.
 
@@ -1164,8 +1221,8 @@ Home/Away refers to scoreboard sides, not team names. **Add Home/Away Goal** can
 
 ---
 
-<a id="20-match-clock"></a>
-### 20. Match Clock Controls
+<a id="21-match-clock"></a>
+### 21. Match Clock Controls
 
 The three match-time controls work as one linked system:
 
@@ -1199,8 +1256,8 @@ Leaving/resetting the editor session releases Raw freeze state without zeroing a
 
 ---
 
-<a id="21-advanced"></a>
-### 21. Advanced Settings
+<a id="22-advanced"></a>
+### 22. Advanced Settings
 
 This section is not required for normal use and should normally be left at its default values.
 
@@ -1238,8 +1295,8 @@ Enables the older Master League-only mode validation for compatibility/troublesh
 
 ---
 
-<a id="22-diagnostics"></a>
-### 22. Diagnostics — Read Only
+<a id="23-diagnostics"></a>
+### 23. Diagnostics — Read Only
 
 Read-only technical information is available for troubleshooting and does not need to be edited during normal use.
 
@@ -1265,13 +1322,15 @@ This distinction is important.
 ## Changes that can persist after saving Master League in-game
 
 - Club Funds
+- Completed Transfers & Squad Changes (yours and AI/CPU transfers)
+- Active Newcomers (when saved while a Newcomers toggle is active; signed Newcomers always persist)
 - Yearly Salary
 - Contract Years Remaining
 - Condition
 - Pre-Match Stamina
 - Accumulated Fatigue
 - Shirt Number
-- Player Development progression processed by PES6 after matches
+- Player Development progression processed by PES6 after matches (including gains earned while Growth Curve / Potential Boost are active)
 
 ## Designed as temporary changes
 
@@ -1280,6 +1339,8 @@ This distinction is important.
 - Playable Positions
 - Special Abilities
 - Performance boosts
+- Growth Curve Shape (1–255) & Growth Potential Boost (1.0x–4.0x) settings
+- Show Full Growth Graph for All Players
 - Squad Ability Presets
 - Match Controls
 
@@ -1310,6 +1371,8 @@ Live Player Editor writes are suspended during unsafe post-match transitions. Sq
 The following sections can change values that may be written into the Master League save:
 
 - Finances
+- Completed Transfers & Squad Changes
+- Active Newcomers (if saved while unlocked)
 - Contract
 - Salary
 - Fitness
@@ -1416,6 +1479,29 @@ Player development already processed by PES6 is not reverted.
 
 ---
 
+<a id="v110-release"></a>
+## v1.1.0 — Transfers, Youth Pool, Scouting, Growth Curve / Potential & Live ML Sync
+
+- **New — `Transfers, Youth & Scouting` (cleanly organized into 3 categories + collapsible `Notes & Save Info`):**
+  - **`[TOGGLE] Unlock Transfer Negotiations Anytime`:** Unlocks transfer negotiations outside Mid-Season/Off-Season windows for your club with native weekly offer evaluation, offer completion, 5-slot auto-seed, rollover-week protection and clean restore on disable.
+  - **`[TOGGLE] Also Allow AI/CPU Club Transfers Anytime (Optional)`:** Optional secondary toggle allowing AI/CPU clubs to negotiate and complete transfers anytime as well (auto-disables cleanly when the main toggle is unticked).
+  - **`[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** Mutually exclusive, reversible toggles unlocking PES6's hidden 177-player youth pool (`0x11F5–0x12A5`) into **Newcomers** anytime without waiting for off-season; unticking (or disabling `[ACTIVATE]`) reverts unsigned players cleanly while keeping signed players intact.
+  - **`[TOGGLE] Show Full Growth Graph for All Players`:** Unlocks Growth Graph for Newcomers, Others, Rival Clubs and Compare mode, removes the *"The growth graph of other teams cannot be seen."* overlay, and renders the full future projection curve even when disabled in the ML save.
+- **New — Selected Player Growth Curve & Potential (`Player Editor → Performance & Player Settings`):**
+  - **`Growth Curve Shape / Peak Age (1–255)`:** Live editor for PES6's native Growth Curve ID with 13 curated presets (*Explosive Wonderkid*, *Fast & Lasting Superstar*, *Anti-Decline Legend*, *Late Bloomer*, *Veteran / Eternal Grower*, *Double Peak*, etc.) plus raw `1–255` support.
+  - **`Growth Potential Boost (Per-Player, 1.0x–4.0x)`:** Per-player positive growth multiplier (up to 32 players simultaneously) overcoming PES6's built-in `+15` curve ceiling for both the live Growth Graph and real post-match Master League development.
+  - Both settings integrate cleanly with **Restore Selected Player Ability Defaults**.
+- **Fixed — Newly Transferred & Multi-Copy Player Editing (Native Master League Ability Sync):**
+  - Connected Player Selector, Player Editor, Single Player Restore, Squad Ability Presets, Squad Restore and Player Development directly to PES6's authoritative **Master League Ability Table** (`[0x01037B58] + PlayerID * 0x48`) and Player-ID-verified **Team `0x126` squad buffer** (`[0x00C97334]`).
+  - Fixes newly signed players (such as `C. Ronaldo`) and real players with multiple DB/national-team copies or Shirt Name vs Full Name differences appearing selectable without applying edits to **My Team**.
+
+**Stable CT SHA-256**  
+`aed9e6cf3fe3318205440bf21f93487a8b7fa3818f919d99d00a28340cf90caa`
+
+[↑ Back to top](#top)
+
+---
+
 <a id="feature-summary"></a>
 ## Feature Summary
 
@@ -1427,7 +1513,7 @@ Player development already processed by PES6 is not reverted.
 | Player Abilities | 26 editable abilities |
 | Playable Positions | 12 positions |
 | Special Abilities | 23 special abilities |
-| Performance Settings | Foot, styles, position, condition, consistency, weak foot, etc. |
+| Performance Settings | Foot, styles, position, condition, consistency, weak foot, Growth Curve Shape (1–255), Per-Player Growth Potential Boost (1.0x–4.0x) |
 | Identity & Physical | Height, weight, skin, age, nationality, shirt number |
 | Fitness & Recovery | Condition, stamina, fatigue + recovery Actions |
 | Contract & Salary | Salary and contract years |
@@ -1440,6 +1526,7 @@ Player development already processed by PES6 is not reverted.
 | Score Controls | Scorer-only native Home/Away Add Goal, display-only score status, crash-safe Remove/Reset with synchronized native goal history and goal/assist statistics |
 | Match Clock | Linked Native/Custom duration controls + live Raw edit/freeze + End Current Period |
 | Club Finances | Funds editing |
+| Transfers, Youth & Scouting | Unlock transfers anytime (your club + optional AI/CPU), reversible Hidden Newcomers youth pool (20 random or all 177), Full Growth Graph for all players |
 | Advanced Settings | Runtime and resolver options |
 | Diagnostics | Technical read-only data |
 
