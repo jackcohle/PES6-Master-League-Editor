@@ -1149,6 +1149,7 @@ Funds değişikliğinin kalıcı olması için Master League'i oyun içinden kay
   - PES6'nın 177 oyunculuk gizli Master League genç havuzundan (`Player ID 0x11F5–0x12A5`) sezon sonunu beklemeden rastgele 20 oyuncuyu anında **Newcomers** listesine açar. Tiki kaldırmak transfer edilmemiş oyuncuları tekrar gizler; yeniden açmak yeni 20 oyuncu çeker.
 - **`[TOGGLE] Unlock All 177 Hidden Newcomers`**
   - Tüm gizli Master League genç havuzunu tek seferde açar. 20 oyunculuk seçenekle karşılıklı dışlayıcıdır. Tiki (veya `[ACTIVATE]`'i) kapattığınızda henüz transfer edilmemiş gençler temiz şekilde tekrar gizlenir; kadronuza kattığınız oyuncular her zaman kalıcıdır.
+  - **Not:** Newcomers açıkken kaydedip sezon geçişi yaparsanız PES6 transfer edilmemiş gençleri doğal olarak **Newcomers** sekmesinden **Others** sekmesine taşır (ve bir save'de 177 gencin tamamı zaten açılmışsa tik, gizli oyuncu kalmadığını bildirir).
 
 #### Scouting & Growth Graph
 
@@ -1482,7 +1483,7 @@ PES6 tarafından daha önce işlenmiş gerçek oyuncu gelişimleri geri alınmaz
 - **Yeni — `Transfers, Youth & Scouting` (3 alt kategori + kapalı `Notes & Save Info` klasörü):**
   - **`[TOGGLE] Unlock Transfer Negotiations Anytime`:** Kendi kulübünüz için resmi transfer dönemleri dışında da transfer görüşmelerini açar; native haftalık teklif değerlendirme/sonuçlandırma, 5 görüşme hakkı tamamlama, sezon devri koruması ve temiz kapatma içerir.
   - **`[TOGGLE] Also Allow AI/CPU Club Transfers Anytime (Optional)`:** İsteğe bağlı ikincil seçenekle yapay zekâ kulüplerinin de her zaman transfer yapabilmesini sağlar (ana tik kapatıldığında otomatik kapanır).
-  - **`[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** PES6'nın 177 oyunculuk gizli Master League genç havuzunu (`0x11F5–0x12A5`) sezon sonunu beklemeden **Newcomers** listesine açan geri alınabilir ve karşılıklı dışlayıcı seçenekler; tiki veya `[ACTIVATE]`'i kapatınca transfer edilmemiş gençler temiz şekilde geri gizlenir, kadronuza kattıklarınız korunur.
+  - **`[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** PES6'nın 177 oyunculuk gizli Master League genç havuzunu (`0x11F5–0x12A5`) sezon sonunu beklemeden **Newcomers** listesine açan geri alınabilir ve karşılıklı dışlayıcı seçenekler; tiki veya `[ACTIVATE]`'i kapatınca transfer edilmemiş gençler temiz şekilde geri gizlenir, kadronuza kattıklarınız korunur. *(Açıkken kaydedilip sezon geçilirse PES6 transfer edilmemiş gençleri doğal olarak **Newcomers**'tan **Others** sekmesine taşır.)*
   - **`[TOGGLE] Show Full Growth Graph for All Players`:** Newcomers, Others, rakip kulüpler ve Compare ekranında gelişim grafiğini açar, *"The growth graph of other teams cannot be seen."* uyarısını kaldırır ve ML kaydında kapalı olsa bile gelecek gelişim eğrisini tam çizer.
 - **Yeni — Seçili Oyuncu Gelişim Eğrisi & Potansiyel (`Player Editor → Performance & Player Settings`):**
   - **`Growth Curve Shape / Peak Age (1–255)`:** PES6'nın native gelişim eğrisi ID'sini düzenler; 13 seçilmiş hazır eğri (*Explosive Wonderkid*, *Fast & Lasting Superstar*, *Anti-Decline Legend*, *Late Bloomer*, *Veteran / Eternal Grower*, *Double Peak* vb.) ve `1–255` ham ID girişi destekler.
