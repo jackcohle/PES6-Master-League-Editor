@@ -4,7 +4,7 @@
 
 ### Pro Evolution Soccer 6 Master League için kapsamlı Cheat Engine editörü
 
-**Sürüm:** 1.0.3  
+**Sürüm:** 1.1.0  
 **Yazar:** jackcohle  
 **Platform:** PC  
 **Gereksinim:** Cheat Engine + Pro Evolution Soccer 6  
@@ -23,12 +23,12 @@
 
 **Video / Tanıtım:** **[youtube](https://www.youtube.com/watch?v=as4FTyxqqKM)**
 
-**SHA-256 — v1.0.3 kararlı CT**  
-`a01ffbe18393b99e020d30878284e2adb8e04aff6ded4b423b85fe7e89f08333`
+**SHA-256 — v1.1.0 kararlı CT**  
+`aed9e6cf3fe3318205440bf21f93487a8b7fa3818f919d99d00a28340cf90caa`
 
 > Ayrıntılı açıklamalar aşağıdadır. Kalıcı değişiklikler yapmadan önce Master League kayıt dosyanızın yedeğini alın.
 
-> **v1.0.3:** Devre arası, Custom Match Time, uyarı penceresi donmaları, maç sonrası yakalama, Restore ve Development düzeltmeleri için [sürüm notlarına](#v103-release) bakın.
+> **v1.1.0:** Yeni **Transfers, Youth & Scouting** bölümü (her zaman transfer görüşmesi açma, isteğe bağlı AI/CPU kulüp transferleri, geri alınabilir gizli Newcomers genç havuzu — 20 rastgele veya 177'sinin tamamı ve rakipler/Newcomers dahil tüm oyuncular için tam gelişim grafiği), Player Editor içine **Growth Curve Shape (1–255)** ve oyuncu bazlı **Growth Potential Boost (1.0x–4.0x)** eklendi; ayrıca canlı düzenleme doğrudan PES6'nın ana Master League yetenek tablosuna bağlanarak yeni transfer edilen ve çoklu kopyası olan oyunculardaki sorun giderildi. Ayrıntılar için [sürüm notlarına](#v110-release) bakın.
 
 ![PES6 Master League Editor](assets/main.png)
 
@@ -60,13 +60,15 @@
   - [15. Squad Fitness Overview](#15-fitness-overview)
   - [16. Master League Settings](#16-ml-settings)
   - [17. Club Finances](#17-finances)
-  - [18. Match Controls](#18-match-controls)
-  - [19. Score Controls](#19-score-controls)
-  - [20. Match Clock Controls](#20-match-clock)
-  - [21. Advanced Settings](#21-advanced)
-  - [22. Diagnostics — Read Only](#22-diagnostics)
+  - [18. Transfers, Youth & Scouting](#18-transfers)
+  - [19. Match Controls](#19-match-controls)
+  - [20. Score Controls](#20-score-controls)
+  - [21. Match Clock Controls](#21-match-clock)
+  - [22. Advanced Settings](#22-advanced)
+  - [23. Diagnostics — Read Only](#23-diagnostics)
 - [Kalıcı ve Geçici Değişiklikler](#kalici-gecici)
 - [Güvenlik](#guvenlik)
+- [v1.1.0 — Transferler, Genç Havuzu, Scout Grafiği, Gelişim Eğrisi / Potansiyel & Canlı ML Senkronizasyonu](#v110-release)
 - [v1.0.3 — Kararlılık, Maç Saati ve Restore Düzeltmeleri](#v103-release)
 - [v1.0.2 — Düzeltmeler ve İyileştirmeler](#v102-release)
 - [v1.0.1 — Player Development](#v101-release)
@@ -108,7 +110,7 @@ Bazı Master League oyuncularının yetenek verileri standart oyuncu kaydından 
 <a id="uyumluluk"></a>
 ## Uyumluluk ve Test Edilen Sürümler
 
-v1.0.3, aşağıdaki iki PES6 kurulumunu hedefler. Önceki sürümlerde test edilen oyun dosyaları referans olarak listelenmiştir:
+v1.1.0, aşağıdaki iki PES6 kurulumunu hedefler. Önceki sürümlerde test edilen oyun dosyaları referans olarak listelenmiştir:
 
 | Ortam | Test edilen oyun dosyası | Durum |
 |---|---|---|
@@ -144,8 +146,8 @@ Ana oyuncu ve kadro sistemleri gerektiğinde çalışma sırasında adresleri do
 1. PES6'yı çalıştırın.
 2. Cheat Engine'i **Yönetici Olarak Çalıştırın**.
 3. Cheat Engine'i `pes6.exe` işlemine bağlayın.
-4. `PES6-Master-League-Editor-v1.0.3-by-jackcohle.CT` dosyasını açın.
-5. `[ACTIVATE] PES6 Master League Editor v1.0.3` seçeneğini etkinleştirin.
+4. `PES6-Master-League-Editor-v1.1.0-by-jackcohle.CT` dosyasını açın.
+5. `[ACTIVATE] PES6 Master League Editor v1.1.0` seçeneğini etkinleştirin.
 6. Master League kayıt dosyanızı yükleyin.
 7. Takımın otomatik olarak algılanmasını bekleyin.
 8. Tek oyuncu düzenlemek için `Player Selector` bölümünden oyuncuyu seçin.
@@ -686,6 +688,25 @@ Oyuncunun sakatlığa dayanıklılık seviyesini belirler.
 
 PES6'nın taraf/kanat tercihi için kullandığı ham değeri değiştirir.
 
+#### Growth Curve Shape / Peak Age (1–255)
+
+Seçili oyuncunun PES6 native gelişim eğrisi ID'sini (`1–255`) düzenler. Oyuncunun **ne zaman** gelişeceğini, **kaç yaşında** zirveye çıkacağını ve **kaç yaşına kadar** düşmeden kalacağını belirler.
+
+Açılır listede **13 seçilmiş hazır eğri** bulunur (*Explosive Wonderkid*, *Fast & Lasting Superstar*, *Anti-Decline Legend — 44 Yaşına Kadar Düşmez*, *Late Bloomer*, *Veteran / Eternal Grower*, *Double Peak* vb.); ayrıca `1–255` arası herhangi bir ham ID de elle girilebilir.
+
+#### Growth Potential Boost (Per-Player, 1.0x–4.0x)
+
+PES6'nın kendi 255 eğrisinin tamamı yaklaşık `+15` puanlık sabit bir kariyer tavanına sahiptir. Bu oyuncu bazlı çarpan, **yalnızca seçtiğiniz oyuncuların** (aynı oturumda 32 oyuncuya kadar ayrı ayrı) pozitif yıllık gelişim değerlerini yükselterek hem canlı **Growth Graph** grafiğini hem de PES6'nın gerçek **Master League gelişim motorunu** etkiler:
+
+- `1.0x Normal (+15 Max — Game Default)`
+- `1.5x High (+22 Max)`
+- `2.0x Superstar (+30 Max — 75+ -> 95+)`
+- `2.5x Wonderkid (+37 Max)`
+- `3.0x Legendary (+45 Max — 65+ -> 95+)`
+- `4.0x Max Potential (+60 Max — Any -> 99)`
+
+Her iki ayar da **Restore Selected Player Ability Defaults** ile orijinal haline döner. Ayarların kendisi oturumluktur; ancak bu ayarlar açıkken maç oynayarak kazanılan EXP/stat artışları oyun içinden kaydedildiğinde kalıcı olur.
+
 [↑ Başa dön](#top)
 
 ---
@@ -1108,8 +1129,44 @@ Funds değişikliğinin kalıcı olması için Master League'i oyun içinden kay
 [↑ Başa dön](#top)
 
 ---
-<a id="18-match-controls"></a>
-### 18. Match Controls
+<a id="18-transfers"></a>
+### 18. Transfers, Youth & Scouting
+
+3 temiz alt kategori ve varsayılan olarak kapalı duran **Notes & Save Info** klasörü altında düzenlenmiştir:
+
+#### Transfer Negotiations
+
+- **`[TOGGLE] Unlock Transfer Negotiations Anytime`**
+  - *"We are currently outside of the negotiation period."* kilidini kaldırarak normal lig/kupa haftalarında da teklif göndermenizi, şartları düzenlemenizi, sözleşme yenilemenizi ve görüşmeleri yönetmenizi sağlar.
+  - Normal maç haftalarının sonunda PES6'nın kendi haftalık transfer turunu (5 görüşme hakkı yenileme, bekleyen teklif değerlendirme, teklif sonuçlandırma ve kadro/arayüz senkronizasyonu) çalıştırarak tekliflerin normal **Negotiation results** ekranıyla sonuçlanmasını sağlar.
+  - Haftalık görüşme hakkı `0` ise (örneğin 0. haftada) otomatik olarak `5` hak tanımlar. Sezon sonu son teslim ve yeni sezon devir haftaları oyunun kendi doğal korumasında kalır.
+- **`[TOGGLE] Also Allow AI/CPU Club Transfers Anytime (Optional)`**
+  - Yukarıdaki ana Transfer tikini gerektirir. Etkinleştirildiğinde yapay zekâ (AI/CPU) kulüplerinin de normal haftalarda transfer yapabilmesini sağlar (ana tik kapatıldığında otomatik olarak kapanır).
+
+#### Hidden Youth Pool (Newcomers)
+
+- **`[TOGGLE] Release 20 Random Newcomers`**
+  - PES6'nın 177 oyunculuk gizli Master League genç havuzundan (`Player ID 0x11F5–0x12A5`) sezon sonunu beklemeden rastgele 20 oyuncuyu anında **Newcomers** listesine açar. Tiki kaldırmak transfer edilmemiş oyuncuları tekrar gizler; yeniden açmak yeni 20 oyuncu çeker.
+- **`[TOGGLE] Unlock All 177 Hidden Newcomers`**
+  - Tüm gizli Master League genç havuzunu tek seferde açar. 20 oyunculuk seçenekle karşılıklı dışlayıcıdır. Tiki (veya `[ACTIVATE]`'i) kapattığınızda henüz transfer edilmemiş gençler temiz şekilde tekrar gizlenir; kadronuza kattığınız oyuncular her zaman kalıcıdır.
+
+#### Scouting & Growth Graph
+
+- **`[TOGGLE] Show Full Growth Graph for All Players`**
+  - Hem tekli oyuncu incelemede hem **Compare** ekranında *"The growth graph of other teams cannot be seen."* engelini kaldırır (Newcomers, Others, rakip kulüpler ve My Team).
+  - Master League kaydı **"Display Future Growth Curve" kapalı** başlatılmış olsa bile tüm oyuncuların gelecek gelişim eğrisini eksiksiz gösterir.
+
+#### Kayıt Davranışı ve Yenileme Notu
+
+- **Kayıt sonrası kalıcı:** Tamamlanan transferler (sizin ve AI kulüplerinin), kadro değişiklikleri, harcanan bütçe ve Newcomers tiki açıkken save alındıysa aktif edilen gençler.
+- **Oturumluk (geçici):** Toggle anahtarlarının kendisi ve **Show Full Growth Graph for All Players**.
+- Aynı oturum içinde yeni transfer ettiğiniz oyuncu kadroya katıldıktan sonra Player Selector listesinde henüz görünmüyorsa `[ACTIVATE]` seçeneğini kapatıp tekrar açarak editörü güncel kadroya yenileyebilirsiniz.
+
+[↑ Başa dön](#top)
+
+---
+<a id="19-match-controls"></a>
+### 19. Match Controls
 
 Bu bölüm devam eden maç sırasında kullanılabilen kontrolleri içerir.
 
@@ -1124,8 +1181,8 @@ Editör, Master League takımınızın o maçta ev sahibi mi deplasman mı oldu�
 [↑ Başa dön](#top)
 
 ---
-<a id="19-score-controls"></a>
-### 19. Score Controls
+<a id="20-score-controls"></a>
+### 20. Score Controls
 
 Score Controls, skor tabelası ile native gol geçmişini ve oyuncu maç istatistiklerini birbiriyle senkronize tutacak şekilde çalışır.
 
@@ -1160,8 +1217,8 @@ Buradaki Home/Away ifadeleri takım adını değil, skor tabelasındaki ev sahib
 [↑ Başa dön](#top)
 
 ---
-<a id="20-match-clock"></a>
-### 20. Match Clock Controls
+<a id="21-match-clock"></a>
+### 21. Match Clock Controls
 
 Üç süre kontrolü birbiriyle bağlantılı çalışır:
 
@@ -1196,8 +1253,8 @@ Editör oturumu sıfırlandığında Remaining Match Time (Raw) üzerindeki dond
 [↑ Başa dön](#top)
 
 ---
-<a id="21-advanced"></a>
-### 21. Advanced Settings
+<a id="22-advanced"></a>
+### 22. Advanced Settings
 
 Bu bölüm normal kullanım için gerekli değildir. Özel bir sorun çözmeye çalışmıyorsanız varsayılan değerlerde bırakmanız önerilir.
 
@@ -1234,8 +1291,8 @@ Eski Master League doğrulama yöntemini uyumluluk ve sorun giderme amacıyla a�
 [↑ Başa dön](#top)
 
 ---
-<a id="22-diagnostics"></a>
-### 22. Diagnostics — Read Only
+<a id="23-diagnostics"></a>
+### 23. Diagnostics — Read Only
 
 Bu bölüm yalnızca sorun giderme ve teknik inceleme içindir. Normal kullanımda değerleri değiştirmeniz gerekmez.
 
@@ -1260,13 +1317,15 @@ Bu ayrım önemlidir.
 ## Master League oyun içinden kaydedildiğinde kalıcı olabilen değişiklikler
 
 - Club Funds
+- Tamamlanan Transferler ve Kadro Değişiklikleri (sizin ve AI/CPU transferleri)
+- Aktif Newcomers listesi (Newcomers tiki açıkken kaydedilirse; transfer edilen gençler her zaman kalıcıdır)
 - Yearly Salary
 - Contract Years Remaining
 - Condition
 - Pre-Match Stamina
 - Accumulated Fatigue
 - Shirt Number
-- PES6 tarafından maç sonunda işlenen Player Development ilerlemesi
+- PES6 tarafından maç sonunda işlenen Player Development ilerlemesi (Growth Curve / Potential Boost açıkken kazanılan artışlar dahil)
 
 ## Geçici olarak tasarlanan değişiklikler
 
@@ -1275,6 +1334,8 @@ Bu ayrım önemlidir.
 - Playable Positions
 - Special Abilities
 - Performance ayarları
+- Growth Curve Shape (1–255) & Growth Potential Boost (1.0x–4.0x) ayarlarının kendisi
+- Show Full Growth Graph for All Players
 - Squad Ability Presets
 - Match Controls
 
@@ -1305,6 +1366,8 @@ Player Editor'ın canlı yazmaları güvenli olmayan maç sonu geçişlerinde du
 Aşağıdaki bölümler Master League kayıt dosyasına yazılabilecek verileri değiştirebilir:
 
 - Finances
+- Tamamlanan Transferler ve Kadro Değişiklikleri
+- Aktif Newcomers listesi (açıkken kaydedilirse)
 - Contract
 - Salary
 - Fitness
@@ -1413,6 +1476,29 @@ PES6 tarafından daha önce işlenmiş gerçek oyuncu gelişimleri geri alınmaz
 
 ---
 
+<a id="v110-release"></a>
+## v1.1.0 — Transferler, Genç Havuzu, Scout Grafiği, Gelişim Eğrisi / Potansiyel & Canlı ML Senkronizasyonu
+
+- **Yeni — `Transfers, Youth & Scouting` (3 alt kategori + kapalı `Notes & Save Info` klasörü):**
+  - **`[TOGGLE] Unlock Transfer Negotiations Anytime`:** Kendi kulübünüz için resmi transfer dönemleri dışında da transfer görüşmelerini açar; native haftalık teklif değerlendirme/sonuçlandırma, 5 görüşme hakkı tamamlama, sezon devri koruması ve temiz kapatma içerir.
+  - **`[TOGGLE] Also Allow AI/CPU Club Transfers Anytime (Optional)`:** İsteğe bağlı ikincil seçenekle yapay zekâ kulüplerinin de her zaman transfer yapabilmesini sağlar (ana tik kapatıldığında otomatik kapanır).
+  - **`[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** PES6'nın 177 oyunculuk gizli Master League genç havuzunu (`0x11F5–0x12A5`) sezon sonunu beklemeden **Newcomers** listesine açan geri alınabilir ve karşılıklı dışlayıcı seçenekler; tiki veya `[ACTIVATE]`'i kapatınca transfer edilmemiş gençler temiz şekilde geri gizlenir, kadronuza kattıklarınız korunur.
+  - **`[TOGGLE] Show Full Growth Graph for All Players`:** Newcomers, Others, rakip kulüpler ve Compare ekranında gelişim grafiğini açar, *"The growth graph of other teams cannot be seen."* uyarısını kaldırır ve ML kaydında kapalı olsa bile gelecek gelişim eğrisini tam çizer.
+- **Yeni — Seçili Oyuncu Gelişim Eğrisi & Potansiyel (`Player Editor → Performance & Player Settings`):**
+  - **`Growth Curve Shape / Peak Age (1–255)`:** PES6'nın native gelişim eğrisi ID'sini düzenler; 13 seçilmiş hazır eğri (*Explosive Wonderkid*, *Fast & Lasting Superstar*, *Anti-Decline Legend*, *Late Bloomer*, *Veteran / Eternal Grower*, *Double Peak* vb.) ve `1–255` ham ID girişi destekler.
+  - **`Growth Potential Boost (Per-Player, 1.0x–4.0x)`:** Oyuncu bazlı (aynı anda 32 oyuncuya kadar) pozitif gelişim çarpanı ile PES6'nın sabit `+15` puan tavanını aşar; hem canlı Growth Graph grafiğini hem gerçek maç sonu Master League gelişimini etkiler.
+  - Her iki ayar da **Restore Selected Player Ability Defaults** ile tam uyumludur.
+- **Düzeltildi — Yeni Transfer Edilen ve Çoklu Kopyası Bulunan Oyuncular (Canlı Master League Yetenek Senkronizasyonu):**
+  - Player Selector, Player Editor, Tekil Oyuncu Restore, Squad Ability Presets, Squad Restore ve Player Development doğrudan PES6'nın ana **Master League Yetenek Tablosu** (`[0x01037B58] + PlayerID * 0x48`) ve Player ID doğrulamalı **Team `0x126` kadro önbelleği** (`[0x00C97334]`) ile senkronize edildi.
+  - Yeni transfer edilen (`C. Ronaldo` gibi) veya veritabanında/milli takımda birden fazla kopyası bulunan ya da forma ismi/tam ismi farklı olan oyuncuların seçilebilmesine rağmen `My Team` ekranında düzenlemelerin etki etmemesi sorunu tamamen giderildi.
+
+**Kararlı CT SHA-256**  
+`aed9e6cf3fe3318205440bf21f93487a8b7fa3818f919d99d00a28340cf90caa`
+
+[↑ Başa dön](#top)
+
+---
+
 <a id="icerik-ozeti"></a>
 ## İçerik Özeti
 
@@ -1424,7 +1510,7 @@ PES6 tarafından daha önce işlenmiş gerçek oyuncu gelişimleri geri alınmaz
 | Player Abilities | 26 ayrı yetenek değeri |
 | Playable Positions | 12 oynanabilir pozisyon |
 | Special Abilities | 23 özel yetenek |
-| Performance Settings | Tercih edilen ayak, stiller, ana mevki, form, istikrar, zayıf ayak vb. |
+| Performance Settings | Tercih edilen ayak, stiller, ana mevki, form, istikrar, zayıf ayak, Growth Curve Shape (1–255), Oyuncu Bazlı Growth Potential Boost (1.0x–4.0x) |
 | Identity & Physical | Boy, ağırlık, ten rengi, yaş, milliyet, forma numarası |
 | Fitness & Recovery | Condition, Stamina, Fatigue ve toparlama işlemleri |
 | Contract & Salary | Yıllık maaş ve kalan sözleşme süresi |
@@ -1437,6 +1523,7 @@ PES6 tarafından daha önce işlenmiş gerçek oyuncu gelişimleri geri alınmaz
 | Score Controls | Asistsiz native Home/Away Add Goal, salt görüntülenen skor durumu ve native gol geçmişi/gol-asist istatistikleriyle senkron crash-safe Remove/Reset |
 | Match Clock | Birbirine bağlı Native/Custom süre ayarları, canlı Raw düzenleme/dondurma ve End Current Period |
 | Club Finances | Kulüp bütçesi düzenleme |
+| Transfers, Youth & Scouting | Her zaman transfer görüşmesi (kendi kulübünüz + isteğe bağlı AI/CPU), geri alınabilir gizli Newcomers havuzu (20 rastgele veya 177'si), tüm oyuncular için tam gelişim grafiği |
 | Advanced Settings | Gelişmiş çalışma ve oyuncu çözümleme seçenekleri |
 | Diagnostics | Yalnızca okunabilen teknik bilgiler |
 
