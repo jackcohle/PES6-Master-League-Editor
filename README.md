@@ -24,11 +24,11 @@
 **Video / Demo:** **[youtube](https://www.youtube.com/watch?v=as4FTyxqqKM)**
 
 **SHA-256 — v1.1.0 stable CT**  
-`aed9e6cf3fe3318205440bf21f93487a8b7fa3818f919d99d00a28340cf90caa`
+`456f8bffdc52b9a3a2b2967ff065d6599ba8906c7f20818b9ce62ad2fc87e9e1`
 
 > Full documentation is provided below. Back up your Master League save before making permanent edits.
 
-> **v1.1.0:** Adds the new **Transfers, Youth & Scouting** section (Unlock Transfer Negotiations Anytime, optional AI/CPU Club Transfers Anytime, reversible Hidden Newcomers Youth Pool — 20 Random or All 177, and Full Growth Graph for All Players including Future Curve / Newcomers / Rivals), adds **Growth Curve Shape (1–255)** and **Per-Player Growth Potential Boost (1.0x–4.0x)** in Player Editor, and upgrades live editing to sync directly with PES6's authoritative Master League ability table — fixing newly transferred and multi-copy players. See the [release notes](#v110-release).
+> **v1.1.0:** Adds the new **Transfers, Youth & Scouting** section (Unlock Transfer Negotiations Anytime, optional AI/CPU Club Transfers Anytime, reversible Hidden Newcomers Youth Pool — Top 20 Wonderkids, 20 Random, All 177, plus a safe Re-Hide Unsigned Youth Pool reset action, and Full Growth Graph for All Players including Future Curve / Newcomers / Rivals), adds **Growth Curve Shape (1–255)** and **Per-Player Growth Potential Boost (1.0x–4.0x)** in Player Editor, and upgrades live editing to sync directly with PES6's authoritative Master League ability table — fixing newly transferred and multi-copy players. See the [release notes](#v110-release).
 
 ![PES6 Master League Editor](assets/main.png)
 
@@ -1147,11 +1147,15 @@ Organized into three clean sub-groups plus a collapsible **Notes & Save Info** f
 
 #### Hidden Youth Pool (Newcomers)
 
+- **`[TOGGLE] Release Top 20 Wonderkids (Highest Potential)`**
+  - Dynamically ranks PES6's hidden 177-player youth pool (`Player IDs 0x11F5–0x12A5`) from live memory using PES6's own Growth Graph rating formula (top 5 abilities for GK, top 10 for outfielders, plus growth curve longevity) and releases the **top 20 highest-potential wonderkids** directly into **Newcomers** with no hardcoded player names/IDs. Reversible when unticked; mutually exclusive with the other two Newcomers toggles.
 - **`[TOGGLE] Release 20 Random Newcomers`**
-  - Releases 20 random players from PES6's hidden 177-player Master League youth pool (`Player IDs 0x11F5–0x12A5`) into the active **Newcomers** search list immediately — no need to wait for the end of the season. Unticking reverts unsigned players back to hidden; re-ticking rolls a fresh 20.
+  - Releases 20 random players from PES6's hidden 177-player Master League youth pool into the active **Newcomers** search list immediately — no need to wait for the end of the season. Unticking reverts unsigned players back to hidden; re-ticking rolls a fresh 20.
 - **`[TOGGLE] Unlock All 177 Hidden Newcomers`**
-  - Unlocks the entire hidden Master League youth pool at once. Mutually exclusive with the 20-player toggle. Unticking (or disabling `[ACTIVATE]`) cleanly reverts all still-unsigned players back to hidden; players you already signed always stay in your squad.
+  - Unlocks the entire hidden Master League youth pool at once. Mutually exclusive with the Top 20 and 20 Random toggles. Unticking (or disabling `[ACTIVATE]`) cleanly reverts all still-unsigned players back to hidden; players you already signed always stay in your squad.
   - **Note:** If you save while Newcomers are unlocked and advance past a season rollover, PES6 natively moves unsigned debut players from **Newcomers** into **Others** (and once all 177 are already unlocked in a save, the toggle will report that no hidden Newcomers remain).
+- **`[ACTION] Re-Hide Unsigned Youth Pool (Reset to Age 17)`**
+  - Scans all **80 Master League club rosters** to protect every youth player already signed by your club or any AI club, and resets all remaining unsigned players (`0x11F5–0x12A5`, whether in **Newcomers** or **Others**) back to the hidden pool (`state = 0`, Age 17) so they stop aging and can debut naturally in future seasons. Save Master League in-game to keep the reset.
 
 #### Scouting & Growth Graph
 
@@ -1486,7 +1490,8 @@ Player development already processed by PES6 is not reverted.
 - **New — `Transfers, Youth & Scouting` (cleanly organized into 3 categories + collapsible `Notes & Save Info`):**
   - **`[TOGGLE] Unlock Transfer Negotiations Anytime`:** Unlocks transfer negotiations outside Mid-Season/Off-Season windows for your club with native weekly offer evaluation, offer completion, 5-slot auto-seed, rollover-week protection and clean restore on disable.
   - **`[TOGGLE] Also Allow AI/CPU Club Transfers Anytime (Optional)`:** Optional secondary toggle allowing AI/CPU clubs to negotiate and complete transfers anytime as well (auto-disables cleanly when the main toggle is unticked).
-  - **`[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** Mutually exclusive, reversible toggles unlocking PES6's hidden 177-player youth pool (`0x11F5–0x12A5`) into **Newcomers** anytime without waiting for off-season; unticking (or disabling `[ACTIVATE]`) reverts unsigned players cleanly while keeping signed players intact. *(If saved while unlocked and a season passes, PES6 naturally moves unsigned players from **Newcomers** into **Others**.)*
+  - **`[TOGGLE] Release Top 20 Wonderkids (Highest Potential)`, `[TOGGLE] Release 20 Random Newcomers` & `[TOGGLE] Unlock All 177 Hidden Newcomers`:** Mutually exclusive, reversible toggles unlocking PES6's hidden 177-player youth pool (`0x11F5–0x12A5`) into **Newcomers** anytime without waiting for off-season (Top 20 dynamically scores potential from live memory using PES6's top-5 GK / top-10 outfield rating formula); unticking (or disabling `[ACTIVATE]`) reverts unsigned players cleanly while keeping signed players intact. *(If saved while unlocked and a season passes, PES6 naturally moves unsigned players from **Newcomers** into **Others**.)*
+  - **`[ACTION] Re-Hide Unsigned Youth Pool (Reset to Age 17)`:** Scans all 80 Master League club rosters to protect all signed youth players and safely returns remaining unsigned youth pool players (`Newcomers` / `Others`) back to hidden Age 17 so they stop aging and can debut normally in future seasons.
   - **`[TOGGLE] Show Full Growth Graph for All Players`:** Unlocks Growth Graph for Newcomers, Others, Rival Clubs and Compare mode, removes the *"The growth graph of other teams cannot be seen."* overlay, and renders the full future projection curve even when disabled in the ML save.
 - **New — Selected Player Growth Curve & Potential (`Player Editor → Performance & Player Settings`):**
   - **`Growth Curve Shape / Peak Age (1–255)`:** Live editor for PES6's native Growth Curve ID with 13 curated presets (*Explosive Wonderkid*, *Fast & Lasting Superstar*, *Anti-Decline Legend*, *Late Bloomer*, *Veteran / Eternal Grower*, *Double Peak*, etc.) plus raw `1–255` support.
@@ -1497,7 +1502,7 @@ Player development already processed by PES6 is not reverted.
   - Fixes newly signed players (such as `C. Ronaldo`) and real players with multiple DB/national-team copies or Shirt Name vs Full Name differences appearing selectable without applying edits to **My Team**.
 
 **Stable CT SHA-256**  
-`aed9e6cf3fe3318205440bf21f93487a8b7fa3818f919d99d00a28340cf90caa`
+`456f8bffdc52b9a3a2b2967ff065d6599ba8906c7f20818b9ce62ad2fc87e9e1`
 
 [↑ Back to top](#top)
 
@@ -1527,7 +1532,7 @@ Player development already processed by PES6 is not reverted.
 | Score Controls | Scorer-only native Home/Away Add Goal, display-only score status, crash-safe Remove/Reset with synchronized native goal history and goal/assist statistics |
 | Match Clock | Linked Native/Custom duration controls + live Raw edit/freeze + End Current Period |
 | Club Finances | Funds editing |
-| Transfers, Youth & Scouting | Unlock transfers anytime (your club + optional AI/CPU), reversible Hidden Newcomers youth pool (20 random or all 177), Full Growth Graph for all players |
+| Transfers, Youth & Scouting | Unlock transfers anytime (your club + optional AI/CPU), reversible Hidden Newcomers youth pool (Top 20 Wonderkids, 20 random, all 177 + Re-Hide Age 17 reset), Full Growth Graph for all players |
 | Advanced Settings | Runtime and resolver options |
 | Diagnostics | Technical read-only data |
 
